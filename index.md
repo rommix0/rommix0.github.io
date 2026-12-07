@@ -42,7 +42,7 @@ A faithful emulation of the Ensoniq TS-10 and TS-12 synthesizer workstation.
 A sample/loop editor that can edit WAV files, and save to an SFZ instrument from a folder containing WAV files.
 
 ### [Glottis TTS](https://github.com/rommix0/glottis-tts)
-A fully functional formant speech synthesizer for Rust.
+A fully functional formant speech synthesizer for Rust. [Try it in your browser](glottis/): speak, sing and rap.
 
 ### [Def Box 55](https://github.com/rommix0/def-box-55)
 An analog-style drum machine inspired by the Boss DR-55 Dr. Rhythm, for Windows and Linux as a standalone app and a VST3 instrument.

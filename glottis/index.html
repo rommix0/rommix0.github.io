@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glottis TTS demo</title>
+<style>
+	:root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.45; }
+	body { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; }
+	h1 { margin-bottom: 0.2rem; }
+	section { border: 1px solid #8884; border-radius: 8px; padding: 0.5rem 1rem 1rem; margin: 1rem 0; }
+	textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 0.4rem; }
+	#score { font-family: ui-monospace, monospace; font-size: 0.9em; }
+	.row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; margin: 0.6rem 0; }
+	.examples button { font-size: 0.85em; }
+	button.go { font-size: 1.05em; padding: 0.35rem 1.2rem; }
+	output { display: inline-block; min-width: 2.5em; }
+	#status { min-height: 1.5em; }
+	#status.error { color: #d33; }
+	details { margin-top: 0.6rem; font-size: 0.9em; }
+	code { font-family: ui-monospace, monospace; }
+	dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1rem; }
+	dd { margin: 0; }
+</style>
+</head>
+<body>
+<h1>Glottis TTS</h1>
+<p>A formant speech synthesizer written in Rust, running in your browser as WebAssembly. Nothing is recorded: every
+sound is made from rules and resonators as you press the button.
+<a href="https://github.com/rommix0/glottis-tts">Source on GitHub</a>.</p>
+
+<div class="row">
+	<label>Voice
+		<select id="voice">
+			<option value="0">0 male</option>
+			<option value="1">1 large head</option>
+			<option value="2">2 female</option>
+			<option value="3">3 child</option>
+			<option value="4">4 giant</option>
+			<option value="5">5 deep voice, tiny head</option>
+			<option value="6">6 pulled apart</option>
+			<option value="7">7 shaky</option>
+		</select>
+	</label>
+	<label><input id="whisper" type="checkbox"> Whisper</label>
+	<button id="stop" type="button">Stop</button>
+</div>
+<p id="status" role="status">Loading the synthesizer…</p>
+
+<section>
+	<h2>Speak</h2>
+	<div class="row examples">
+		Examples:
+		<button type="button" data-text="tour">Tour</button>
+		<button type="button" data-text="numbers">Numbers and money</button>
+		<button type="button" data-text="questions">Questions</button>
+		<button type="button" data-text="commands">Inline commands</button>
+		<button type="button" data-text="phones">Phones and pitch</button>
+	</div>
+	<textarea id="text" rows="5" aria-label="Text to speak"></textarea>
+	<div class="row">
+		<label>Rate <input id="rate" type="range" min="0.5" max="2" step="0.05" value="1"></label>
+		<output id="rate-out">1.00</output>
+		<button id="speak" class="go" type="button" disabled>Speak</button>
+	</div>
+	<details>
+		<summary>Inline commands</summary>
+		<p>Write these in the text. Each one holds until it is changed.</p>
+		<dl>
+			<dt><code>[[pause 300]]</code></dt><dd>silence in ms; inside a sentence, a phrase break</dd>
+			<dt><code>[[rate 1.5]]</code></dt><dd>speaking rate, 0.5 to 2, from the next word on</dd>
+			<dt><code>[[voice 2]]</code></dt><dd>voice 0 to 7, from the next word on</dd>
+			<dt><code>[[f1 110]]</code> to <code>[[f4 90]]</code></dt>
+			<dd>a formant (f4: F4 and up) at this percent of the male voice's, 50 to 200</dd>
+			<dt><code>[[spell NASA]]</code></dt><dd>letters and digits one by one</dd>
+			<dt><code>[[ph hh ax0 l ow1]]</code></dt>
+			<dd>words in phones, a stress digit on each vowel; <code>/</code> between words, <code>_</code> a pause.
+			A phone may take <code>&lt;ms&gt;</code>, <code>&lt;ms,key&gt;</code> or <code>&lt;,key&gt;</code>: its
+			length, and a MIDI key it is sung on</dd>
+		</dl>
+	</details>
+</section>
+
+<section>
+	<h2>Sing</h2>
+	<div class="row examples">
+		Examples:
+		<button type="button" data-score="birthday">Happy Birthday</button>
+		<button type="button" data-score="bingo">Bingo</button>
+	</div>
+	<textarea id="score" rows="5" aria-label="Score to sing"></textarea>
+	<div class="row">
+		<label><input type="radio" name="style" value="sing" checked> Sing</label>
+		<label><input type="radio" name="style" value="rap"> Rap</label>
+		<label>Humanize <input id="humanize" type="range" min="0" max="4" step="0.1" value="1"></label>
+		<output id="humanize-out">1.0</output>
+		<label>Take <input id="seed" type="number" min="0" max="4294967295" step="1" value="1"
+			style="width: 6em"></label>
+		<button id="sing" class="go" type="button" disabled>Sing</button>
+	</div>
+	<details>
+		<summary>Score format</summary>
+		<p>Notes separated by spaces. <code>key:ms:lyric</code> is a note: a MIDI key (60 is middle C, 69 is A at
+		440 Hz), its length in ms, and a word. A lyric of <code>-</code> sings the word's next syllable, or holds its
+		vowel on a new pitch. <code>r:ms</code> is a rest. Start with a rest to give the first consonants their time
+		ahead of the beat.</p>
+		<p>Humanize sets how much the timing and pitch drift: 0 is exact, 1 natural, up to 4. The same take number
+		always drifts the same way. Rap keeps the timing and speaks the pitch.</p>
+	</details>
+</section>
+
+<script type="module">
+const TEXTS = {
+	tour: "Hello! This is the male voice of the speech synthesizer, and this is a short tour of what it can do. " +
+		"It handles long sentences, so the children painted pictures of their favorite animals and hung them along " +
+		"the wall because everyone wanted to see them.",
+	numbers: "On March 3rd, 2026, we shipped 1,250 units for $12.50 each. The meeting is at 10:30 a.m., " +
+		"and Dr. Smith will call 555-0123 & ask for 3.5% more.",
+	questions: "Did you get my message? Where should we meet for lunch? Wow, that's great!",
+	commands: "This is the male voice. [[voice 2]] And this is voice two. [[voice 3]] And voice three. " +
+		"[[voice 0]] I can [[rate 0.6]] slow down, [[rate 1.7]] or speed up a lot. [[rate 1]] " +
+		"I can stop [[pause 700]] for a moment, and spell [[spell NASA]]. " +
+		"[[f1 120]] [[f2 115]] Moving the formants changes the head. [[f1 100]] [[f2 100]] Back to normal.",
+	phones: "Phones can be given by hand: [[ph hh ax0 l ow1 / w er1 l d]]. " +
+		"And sung on a pitch: [[ph l aa1<400,57> / l aa1<400,61> / l aa1<800,64>]].",
+};
+const SCORES = {
+	birthday: "r:400 55:340:happy 55:110:- 57:450:birthday 55:450:- 60:450:to 59:900:you r:450 " +
+		"55:340:happy 55:110:- 57:450:birthday 55:450:- 62:450:to 60:900:you r:450 " +
+		"55:340:happy 55:110:- 67:450:birthday 64:450:- 60:450:dear 59:450:friend 57:900:- r:450 " +
+		"65:340:happy 65:110:- 64:450:birthday 60:450:- 62:450:to 60:1350:you r:300",
+	bingo: "r:500 55:500:there 60:500:was 60:500:a 55:500:farmer 55:500:- 57:500:had 57:500:a 55:750:dog r:250 " +
+		"55:500:and 60:500:bingo 60:500:- 62:500:was 62:500:his 64:1000:name 60:750:oh r:250 " +
+		"64:500:b 64:500:i 65:250:n 65:250:g 65:250:o r:250 62:500:b 62:500:i 64:250:n 64:250:g 64:250:o r:250 " +
+		"60:500:b 60:500:i 62:250:n 62:250:g 62:250:o r:250 " +
+		"59:500:and 55:500:bingo 57:500:- 59:250:was 59:250:his 60:1000:name 60:1000:oh r:500",
+};
+
+const $ = (id) => document.getElementById(id);
+const status = $("status");
+$("text").value = TEXTS.tour;
+$("score").value = SCORES.birthday;
+
+for (const b of document.querySelectorAll("[data-text]")) b.onclick = () => { $("text").value = TEXTS[b.dataset.text]; };
+for (const b of document.querySelectorAll("[data-score]")) b.onclick = () => { $("score").value = SCORES[b.dataset.score]; };
+$("rate").oninput = () => { $("rate-out").value = (+$("rate").value).toFixed(2); };
+$("humanize").oninput = () => { $("humanize-out").value = (+$("humanize").value).toFixed(1); };
+
+function report(text, isError) {
+	status.textContent = text;
+	status.classList.toggle("error", isError);
+}
+
+let w;
+try {
+	// instantiate from bytes so the page works whatever type the server gives .wasm files
+	const bytes = await (await fetch("glottis_web.wasm")).arrayBuffer();
+	w = (await WebAssembly.instantiate(bytes)).instance.exports;
+} catch (e) {
+	report(`The synthesizer didn't load: ${e.message}`, true);
+	throw e;
+}
+$("speak").disabled = false;
+$("sing").disabled = false;
+report("Ready.", false);
+
+let ctx;
+let playing;
+
+function stop() {
+	if (playing) playing.stop();
+	playing = null;
+}
+$("stop").onclick = stop;
+
+// copy the text into the module; text_buf can grow its memory, so read memory.buffer after it
+function putText(text) {
+	const bytes = new TextEncoder().encode(text);
+	const p = w.text_buf(bytes.length);
+	new Uint8Array(w.memory.buffer, p, bytes.length).set(bytes);
+}
+
+function play(n, ms) {
+	stop();
+	ctx ??= new AudioContext();
+	const rate = w.sample_rate();
+	const buf = ctx.createBuffer(1, Math.max(n, 1), rate);
+	buf.copyToChannel(new Float32Array(w.memory.buffer, w.out_ptr(), n), 0);
+	playing = ctx.createBufferSource();
+	playing.buffer = buf;
+	playing.connect(ctx.destination);
+	playing.start();
+	report(`${(n / rate).toFixed(1)} s of sound, made in ${ms.toFixed(0)} ms.`, false);
+}
+
+const voice = () => +$("voice").value;
+const whisper = () => $("whisper").checked;
+
+$("speak").onclick = () => {
+	putText($("text").value);
+	const t0 = performance.now();
+	const n = w.speak(voice(), +$("rate").value, whisper());
+	play(n, performance.now() - t0);
+};
+
+$("sing").onclick = () => {
+	putText($("score").value);
+	const perform = document.querySelector("[name=style]:checked").value === "rap" ? w.rap : w.sing;
+	const t0 = performance.now();
+	const n = perform(voice(), whisper(), +$("humanize").value, +$("seed").value >>> 0);
+	if (n < 0) {
+		const message = new Uint8Array(w.memory.buffer, w.message_ptr(), w.message_len());
+		report(new TextDecoder().decode(message), true);
+		return;
+	}
+	play(n, performance.now() - t0);
+};
+</script>
+</body>
+</html>
