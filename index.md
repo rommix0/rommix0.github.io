@@ -41,6 +41,9 @@ A faithful emulation of the Ensoniq TS-10 and TS-12 synthesizer workstation.
 ### [Limewave](https://github.com/rommix0/limewave)
 A sample/loop editor that can edit WAV files, and save to an SFZ instrument from a folder containing WAV files.
 
+### [Prose 2000 Reborn](https://github.com/rommix0/prose2000_reborn)
+The Speech Plus Prose 2000 text-to-speech synthesizer, its 8086 firmware and formant DSP program decompiled to C. [Try it in your browser](prose2000/).
+
 ### [Glottis TTS](https://github.com/rommix0/glottis-tts)
 A fully functional formant speech synthesizer for Rust. [Try it in your browser](glottis/): speak, sing and rap.
 
