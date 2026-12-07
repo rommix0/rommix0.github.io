@@ -12,3 +12,6 @@ the Dolphin-Apollo-II-Reborn repository.
 
 `mitalk/` is the MITalk Reborn demo: a plain HTML page, `mitalk.wasm`, and `lexicon.tsv` with its CMUdict license,
 built with `make -C c web` in the mitalk_reborn repository.
+
+`dectalk/` is the DECtalk DTC-01 Reborn demo: a plain HTML page, `dectalk.js` and `dectalk.wasm`, built with
+`src/web/build.sh` (Emscripten) in the DECtalk-DTC-01-Reborn repository.

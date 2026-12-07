@@ -50,6 +50,9 @@ The Dolphin Apollo 2 speech synthesizer, its 740-family firmware decompiled to C
 ### [MITalk Reborn](https://github.com/rommix0/mitalk_reborn)
 A reconstruction of MITalk, the MIT text-to-speech system from *From Text to Speech: The MITalk System* (1987), down to its Klatt formant synthesizer. [Try it in your browser](mitalk/).
 
+### [DECtalk DTC-01 Reborn](https://github.com/rommix0/DECtalk-DTC-01-Reborn)
+The DECtalk DTC-01 (DECtalk I) text-to-speech synthesizer, its 68000 firmware and TMS32010 DSP program decompiled to C and matched to the ROMs frame for frame and sample for sample, firmware v1.8 and v2.0. [Try it in your browser](dectalk/).
+
 ### [Glottis TTS](https://github.com/rommix0/glottis-tts)
 A fully functional formant speech synthesizer for Rust. [Try it in your browser](glottis/): speak, sing and rap.
 
