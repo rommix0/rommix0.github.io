@@ -47,6 +47,9 @@ The Speech Plus Prose 2000 text-to-speech synthesizer, its 8086 firmware and for
 ### [Dolphin Apollo II Reborn](https://github.com/rommix0/Dolphin-Apollo-II-Reborn)
 The Dolphin Apollo 2 speech synthesizer, its 740-family firmware decompiled to C and matched to the ROM frame for frame. [Try it in your browser](apollo2/).
 
+### [MITalk Reborn](https://github.com/rommix0/mitalk_reborn)
+A reconstruction of MITalk, the MIT text-to-speech system from *From Text to Speech: The MITalk System* (1987), down to its Klatt formant synthesizer. [Try it in your browser](mitalk/).
+
 ### [Glottis TTS](https://github.com/rommix0/glottis-tts)
 A fully functional formant speech synthesizer for Rust. [Try it in your browser](glottis/): speak, sing and rap.
 

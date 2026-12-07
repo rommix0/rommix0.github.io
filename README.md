@@ -9,3 +9,6 @@ prose2000_reborn repository.
 
 `apollo2/` is the Dolphin Apollo II Reborn demo: a plain HTML page and `apollo2.wasm`, built with `src/web/build.sh` in
 the Dolphin-Apollo-II-Reborn repository.
+
+`mitalk/` is the MITalk Reborn demo: a plain HTML page, `mitalk.wasm`, and `lexicon.tsv` with its CMUdict license,
+built with `make -C c web` in the mitalk_reborn repository.
