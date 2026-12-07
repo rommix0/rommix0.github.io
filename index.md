@@ -44,6 +44,9 @@ A sample/loop editor that can edit WAV files, and save to an SFZ instrument from
 ### [Prose 2000 Reborn](https://github.com/rommix0/prose2000_reborn)
 The Speech Plus Prose 2000 text-to-speech synthesizer, its 8086 firmware and formant DSP program decompiled to C. [Try it in your browser](prose2000/).
 
+### [Dolphin Apollo II Reborn](https://github.com/rommix0/Dolphin-Apollo-II-Reborn)
+The Dolphin Apollo 2 speech synthesizer, its 740-family firmware decompiled to C and matched to the ROM frame for frame. [Try it in your browser](apollo2/).
+
 ### [Glottis TTS](https://github.com/rommix0/glottis-tts)
 A fully functional formant speech synthesizer for Rust. [Try it in your browser](glottis/): speak, sing and rap.
 

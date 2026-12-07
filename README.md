@@ -6,3 +6,6 @@ The page lives in `index.md`; Jekyll on GitHub Pages builds it with the minimal 
 
 `prose2000/` is the Prose 2000 Reborn demo: a plain HTML page and `prose.wasm`, built with `src/web/build.sh` in the
 prose2000_reborn repository.
+
+`apollo2/` is the Dolphin Apollo II Reborn demo: a plain HTML page and `apollo2.wasm`, built with `src/web/build.sh` in
+the Dolphin-Apollo-II-Reborn repository.

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolphin Apollo II Reborn</title>
+<style>
+	:root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.45; }
+	body { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; }
+	h1 { margin-bottom: 0.2rem; }
+	section { border: 1px solid #8884; border-radius: 8px; padding: 0.5rem 1rem 1rem; margin: 1rem 0; }
+	textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 0.4rem; }
+	.row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; margin: 0.6rem 0; }
+	.examples button { font-size: 0.85em; }
+	button.go { font-size: 1.05em; padding: 0.35rem 1.2rem; }
+	output { display: inline-block; min-width: 1.5em; }
+	#status { min-height: 1.5em; }
+	#status.error { color: #d33; }
+	details { margin-top: 0.6rem; font-size: 0.9em; }
+	code { font-family: ui-monospace, monospace; }
+	dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1rem; }
+	dd { margin: 0; }
+</style>
+</head>
+<body>
+<h1>Dolphin Apollo II Reborn</h1>
+<p>The Dolphin Apollo 2 text-to-speech synthesizer, running in your browser as WebAssembly. Its firmware was
+decompiled to C and checked frame for frame against the original ROM, and this page runs that C, with no ROM. The
+DSP program is lost, so the sound comes from the synthesizer of Dolphin's Orpheus, ported from its DLL (or a
+calibration against a Dolphin Juno, or a Holmes-style synthesizer written from scratch). It speaks at 10 kHz.
+<a href="https://github.com/rommix0/Dolphin-Apollo-II-Reborn">Source on GitHub</a>.</p>
+
+<div class="row">
+	<label>Synthesizer
+		<select id="synth">
+			<option value="0">Orpheus</option>
+			<option value="2">Juno</option>
+			<option value="1">Holmes</option>
+		</select>
+	</label>
+	<label>Speaker
+		<select id="voice">
+			<option value="0">A: male</option>
+			<option value="1">B: non-male</option>
+		</select>
+	</label>
+	<label>Prosody <input id="prosody" type="range" min="0" max="7" step="1" value="4"></label>
+	<output id="prosody-out">4</output>
+	<button id="stop" type="button">Stop</button>
+</div>
+<p id="status" role="status">Loading the synthesizer…</p>
+
+<section>
+	<h2>Speak</h2>
+	<div class="row examples">
+		Examples:
+		<button type="button" data-text="intro">Introduction</button>
+		<button type="button" data-text="numbers">Numbers and abbreviations</button>
+		<button type="button" data-text="commands">Commands</button>
+		<button type="button" data-text="spell">Spelling</button>
+	</div>
+	<textarea id="text" rows="5" maxlength="1500" aria-label="Text to speak"></textarea>
+	<div class="row">
+		<button id="speak" class="go" type="button" disabled>Speak</button>
+		<button id="save" type="button" disabled>Save WAV</button>
+	</div>
+	<details>
+		<summary>Commands</summary>
+		<p>The Apollo takes commands in the text, an <code>@</code>, a letter and a value. Each one holds until it is
+		changed, and takes effect at that point in the speech. A few of them:</p>
+		<dl>
+			<dt><code>@W3</code></dt><dd>speed, 1 to 9 (about 80 to 580 words per minute)</dd>
+			<dt><code>@F8</code></dt><dd>pitch, a hex digit 0 to F; <code>@F+</code> and <code>@F-</code> nudge it</dd>
+			<dt><code>@B8</code></dt><dd>voicing, 1 (a whisper) to 8 (full voice)</dd>
+			<dt><code>@V1</code></dt><dd>preset voice: 1 to 3 male, 4 to 6 non-male</dd>
+			<dt><code>@K1</code></dt><dd>speaker table: 0 male, 1 non-male (the Speaker menu)</dd>
+			<dt><code>@R3</code></dt><dd>prosody, 0 to 7 (the slider; the device's default is 3)</dd>
+			<dt><code>@S1</code> / <code>@S0</code></dt><dd>spell mode on and off</dd>
+			<dt><code>@P1</code></dt><dd>speak punctuation</dd>
+			<dt><code>@Q2</code></dt><dd>pause between words, 0 to 9</dd>
+			<dt><code>@AF</code></dt><dd>volume, a hex digit 0 to F</dd>
+		</dl>
+		<p>The text can be up to 1500 characters, a minute and a half or so of speech at the default speed.</p>
+	</details>
+</section>
+
+<script type="module">
+const TEXTS = {
+	intro: "Hello. I am the Dolphin Apollo 2 speech synthesizer. My firmware was translated to C, and now I speak " +
+		"in your browser.",
+	numbers: "Dr. Smith lives at 10 Downing St. on Jan. 5th. The meeting is at 3:45 p.m. in room 101, and tickets " +
+		"cost $12.50.",
+	commands: "@W1 I can speak slowly, @W7 or quickly. @W3 @F4 I can speak low, @FC or high. @F8 @B1 I can " +
+		"whisper, @B8 or speak aloud. @V4 This is voice four. @V6 And this is voice six.",
+	spell: "@S1 Apollo @S0 spells Apollo.",
+};
+const SAMPLE_RATE = 10000;
+const ERRORS = { [-1]: "There is no text to speak.", [-2]: "The firmware stopped with a fault.",
+	[-3]: "The firmware did not finish in time; try a shorter text." };
+
+const $ = (id) => document.getElementById(id);
+$("text").value = TEXTS.intro;
+for (const b of document.querySelectorAll("[data-text]")) b.onclick = () => { $("text").value = TEXTS[b.dataset.text]; };
+$("prosody").oninput = () => { $("prosody-out").value = $("prosody").value; };
+
+function report(text, isError) {
+	$("status").textContent = text;
+	$("status").classList.toggle("error", isError);
+}
+
+let w, bytes;
+
+// a fresh instance, also after a trap (an abort in the C)
+async function load() {
+	w = (await WebAssembly.instantiate(bytes, { Math })).instance.exports;
+}
+
+try {
+	// instantiate from bytes so the page works whatever type the server gives .wasm files
+	bytes = await (await fetch("apollo2.wasm")).arrayBuffer();
+	await load();
+} catch (e) {
+	report(`The synthesizer didn't load: ${e.message}`, true);
+	throw e;
+}
+$("speak").disabled = $("save").disabled = false;
+report("Ready.", false);
+
+let ctx, playing;
+
+function stop() {
+	if (playing) playing.stop();
+	playing = null;
+}
+$("stop").onclick = stop;
+
+// The device reads 7-bit ASCII: accents are dropped, line breaks and anything else outside it become spaces.
+function deviceBytes(text) {
+	const s = text.normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^\x20-\x7e]/g, " ");
+	return Uint8Array.from(s, (c) => c.charCodeAt(0));
+}
+
+// speaks the text in the module: the samples, a copy
+function synthesize() {
+	const b = deviceBytes($("text").value).subarray(0, 1500);
+	new Uint8Array(w.memory.buffer, w.web_text(), b.length + 1).set([...b, 0]);
+	const n = w.web_speak(+$("voice").value, +$("synth").value, +$("prosody").value);
+	if (n < 0) throw new Error(ERRORS[n] ?? `error ${n}`);
+	return Int16Array.from(new Int16Array(w.memory.buffer, w.web_pcm(), n));
+}
+
+async function run(then) {
+	const t0 = performance.now();
+	let pcm;
+	try {
+		pcm = synthesize();
+	} catch (e) {
+		const trapped = e instanceof WebAssembly.RuntimeError;
+		report(trapped ? `The synthesizer stopped: ${e.message}. It has been restarted.` : e.message, true);
+		if (trapped) await load();
+		return;
+	}
+	const warn = w.web_unmodelled() ? " The firmware touched hardware the board model does not cover." : "";
+	report(`${(pcm.length / SAMPLE_RATE).toFixed(1)} s of sound, made in ${(performance.now() - t0).toFixed(0)} ms.` +
+		warn, !!warn);
+	if (pcm.length) then(pcm);
+}
+
+$("speak").onclick = () => run((pcm) => {
+	stop();
+	ctx ??= new AudioContext();
+	const buf = ctx.createBuffer(1, pcm.length, SAMPLE_RATE);
+	buf.copyToChannel(Float32Array.from(pcm, (s) => s / 32768), 0);
+	playing = ctx.createBufferSource();
+	playing.buffer = buf;
+	playing.connect(ctx.destination);
+	playing.start();
+});
+
+$("save").onclick = () => run((pcm) => {
+	const v = new DataView(new ArrayBuffer(44 + 2 * pcm.length));
+	const tag = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+	tag(0, "RIFF"); v.setUint32(4, 36 + 2 * pcm.length, true); tag(8, "WAVEfmt ");
+	v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+	v.setUint32(24, SAMPLE_RATE, true); v.setUint32(28, 2 * SAMPLE_RATE, true);
+	v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+	tag(36, "data"); v.setUint32(40, 2 * pcm.length, true);
+	pcm.forEach((s, i) => v.setInt16(44 + 2 * i, s, true));
+	const a = document.createElement("a");
+	a.href = URL.createObjectURL(new Blob([v], { type: "audio/wav" }));
+	a.download = "apollo2.wav";
+	a.click();
+	setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+</script>
+</body>
+</html>
