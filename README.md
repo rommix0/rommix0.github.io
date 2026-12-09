@@ -15,3 +15,6 @@ built with `make -C c web` in the mitalk_reborn repository.
 
 `dectalk/` is the DECtalk DTC-01 Reborn demo: a plain HTML page, `dectalk.js` and `dectalk.wasm`, built with
 `src/web/build.sh` (Emscripten) in the DECtalk-DTC-01-Reborn repository.
+
+`openbst/` is the BeSTspeech demo: a plain HTML page, `bst.js` and `bst.wasm`, built with `make web`
+(Emscripten) in the openbst repository.

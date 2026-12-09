@@ -53,6 +53,9 @@ A reconstruction of MITalk, the MIT text-to-speech system from *From Text to Spe
 ### [DECtalk DTC-01 Reborn](https://github.com/rommix0/DECtalk-DTC-01-Reborn)
 The DECtalk DTC-01 (DECtalk I) text-to-speech synthesizer, its 68000 firmware and TMS32010 DSP program decompiled to C and matched to the ROMs frame for frame and sample for sample, firmware v1.8 and v2.0. [Try it in your browser](dectalk/).
 
+### [BeSTspeech](https://github.com/rommix0/openbst)
+A from-scratch reimplementation of the Berkeley Speech Technologies LPC (linear predictive) synthesizer, sold as BeSTspeech and shipped in HumanWare's Keynote GOLD: twenty builds across thirteen languages, matched to the original binaries sample for sample. Written by Stanislaw Przedzinkowski ([original repository](https://github.com/Mudb0y/openbst)); this is my fork. I found the original PC DLLs that made it possible. [Try it in your browser](openbst/).
+
 ### [Glottis TTS](https://github.com/rommix0/glottis-tts)
 A fully functional formant speech synthesizer for Rust. [Try it in your browser](glottis/): speak, sing and rap.
 
