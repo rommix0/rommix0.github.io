@@ -59,6 +59,9 @@ A from-scratch reimplementation of the Berkeley Speech Technologies LPC (linear 
 ### [Glottis TTS](https://github.com/rommix0/glottis-tts)
 A fully functional formant speech synthesizer for Rust. [Try it in your browser](glottis/): speak, sing and rap.
 
+### [Talking Parrot](https://github.com/rommix0/sb-parrot-win)
+Creative Labs Talking Parrot, the 1989–91 Sound Blaster demo, rebuilt in C from the original `PARROT.EXE` and `VOICE.DRV`: an animated parrot that squawks its own phrases and repeats what you say into the mic in a sped-up parrot voice. [Try it in your browser](parrot/).
+
 ### [Def Box 55](https://github.com/rommix0/def-box-55)
 An analog-style drum machine inspired by the Boss DR-55 Dr. Rhythm, for Windows and Linux as a standalone app and a VST3 instrument.
 
