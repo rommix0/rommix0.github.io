@@ -4,24 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DECtalk DTC-01 Reborn</title>
+<link rel="stylesheet" href="../assets/site.css">
 <style>
-	:root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.45; }
-	body { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; }
-	h1 { margin-bottom: 0.2rem; }
-	section { border: 1px solid #8884; border-radius: 8px; padding: 0.5rem 1rem 1rem; margin: 1rem 0; }
-	textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 0.4rem; }
-	.row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; margin: 0.6rem 0; }
-	.examples button { font-size: 0.85em; }
-	button.go { font-size: 1.05em; padding: 0.35rem 1.2rem; }
-	output { display: inline-block; min-width: 2.5em; }
-	#status { min-height: 1.5em; }
-	#status.error { color: #d33; }
-	#phonemes, #console { font-family: ui-monospace, monospace; font-size: 0.9em; overflow-wrap: anywhere; min-height: 1.4em; }
+	output { min-width: 2.5em; }
+	#phonemes, #console { font-family: var(--mono); font-size: 0.9em; overflow-wrap: anywhere; min-height: 1.4em; }
 	#console { white-space: pre-wrap; }
-	details { margin-top: 0.6rem; font-size: 0.9em; }
-	code { font-family: ui-monospace, monospace; }
-	dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1rem; }
-	dd { margin: 0; }
 </style>
 </head>
 <body>

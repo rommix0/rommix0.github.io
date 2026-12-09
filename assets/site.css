@@ -1,0 +1,77 @@
+/* Shared theme for the landing page and every demo: a yellow page with blue boxes.
+   The boxes redefine the colour variables below, so everything inside them flips to light-on-blue. */
+:root {
+	color-scheme: light;
+	--panel: #f2c230;
+	--field: #fffbea;
+	--key: #fff3c4;
+	--key-hover: #ffe58a;
+	--edge: #a8820f;
+	--text: #1d1a10;
+	--muted: #4f4110;
+	--led: #1a3f80;
+	--led-ink: #fff;
+	--error: #8f1208;
+	--mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+	font-family: system-ui, sans-serif;
+	line-height: 1.5;
+}
+section, h3, h3 + p {
+	--module: #1f4e9c;
+	--field: #163a75;
+	--key: #2d5fb3;
+	--key-hover: #3a6fc6;
+	--edge: #143470;
+	--text: #fff8e6;
+	--muted: #c9d6ee;
+	--led: #f2c230;
+	--led-ink: #1d1a10;
+	--error: #ffb4a8;
+	color: var(--text);
+}
+
+body { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; background: var(--panel); color: var(--text); }
+a { color: var(--led); }
+h1 { font-weight: 600; margin-bottom: 0.2rem; }
+h2 { font: 600 0.85rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--led); }
+code, pre { font-family: var(--mono); }
+code { background: var(--field); border: 1px solid var(--edge); border-radius: 3px; padding: 0 0.25em; font-size: 0.9em; }
+
+/* Site header (landing page). */
+.site-head { border-bottom: 1px solid var(--edge); padding-bottom: 0.75rem; margin-bottom: 1.5rem; }
+.site-head a { font: 600 0.8rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
+.site-head p { margin: 0.2rem 0 0; color: var(--muted); }
+.site-foot { border-top: 1px solid var(--edge); margin-top: 2rem; padding-top: 0.75rem; color: var(--muted); font-size: 0.85em; }
+
+/* Rack modules: a demo's <section>, and each project (an h3 and the paragraph after it) on the landing page. */
+section, h3, h3 + p { background: var(--module); border: 1px solid var(--edge); }
+section { border-radius: 6px; padding: 0.5rem 1rem 1rem; margin: 1rem 0; box-shadow: inset 0 1px 0 #fff1; }
+h3 { margin: 1rem 0 0; padding: 0.6rem 1rem 0.2rem; border-bottom: 0; border-radius: 6px 6px 0 0; font-size: 1.05rem; box-shadow: inset 0 1px 0 #fff1; }
+h3 a { color: var(--text); text-decoration: none; }
+h3 a:hover { color: var(--led); }
+h3 + p { margin: 0; padding: 0 1rem 0.8rem; border-top: 0; border-radius: 0 0 6px 6px; color: var(--muted); }
+/* The "Try it in your browser" links on the landing page point inside the site. */
+h3 + p a:not([href*="://"]) { font: 600 0.75rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: var(--led-ink); background: var(--led); padding: 0.1em 0.5em; border-radius: 3px; white-space: nowrap; }
+
+/* Controls. */
+button, select, input, textarea { font: inherit; color: var(--text); }
+button { background: var(--key); border: 1px solid var(--edge); border-radius: 4px; padding: 0.2rem 0.75rem; cursor: pointer; }
+button:hover:not(:disabled) { background: var(--key-hover); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.go { font-size: 1.05em; padding: 0.35rem 1.2rem; background: var(--led); color: var(--led-ink); border-color: var(--led); font-weight: 600; }
+button.go:hover:not(:disabled) { background: var(--led); filter: brightness(1.1); }
+select, textarea, input:not([type]), input[type="text"], input[type="number"] { background: var(--field); border: 1px solid var(--edge); border-radius: 4px; padding: 0.15rem 0.3rem; }
+textarea { width: 100%; box-sizing: border-box; padding: 0.4rem; }
+input[type="range"], input[type="checkbox"], input[type="radio"] { accent-color: var(--led); }
+:focus-visible { outline: 2px solid var(--led); outline-offset: 2px; }
+
+/* Demo page layout. */
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; margin: 0.6rem 0; }
+.examples button { font-size: 0.85em; }
+output { display: inline-block; min-width: 1.5em; font-family: var(--mono); color: var(--led); }
+#status { min-height: 1.5em; color: var(--muted); }
+#status.error { color: var(--error); }
+details { margin-top: 0.6rem; font-size: 0.9em; }
+summary { cursor: pointer; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1rem; }
+dd { margin: 0; }
