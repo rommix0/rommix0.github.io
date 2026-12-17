@@ -46,7 +46,7 @@ sound is made from rules and resonators as you press the button.
 	</div>
 	<textarea id="text" rows="5" aria-label="Text to speak"></textarea>
 	<div class="row">
-		<label>Rate <input id="rate" type="range" min="0.5" max="2" step="0.05" value="1"></label>
+		<label>Rate <input id="rate" type="range" min="0.5" max="4" step="0.05" value="1"></label>
 		<output id="rate-out">1.00</output>
 		<button id="speak" class="go" type="button" disabled>Speak</button>
 	</div>
@@ -55,7 +55,7 @@ sound is made from rules and resonators as you press the button.
 		<p>Write these in the text. Each one holds until it is changed.</p>
 		<dl>
 			<dt><code>[[pause 300]]</code></dt><dd>silence in ms; inside a sentence, a phrase break</dd>
-			<dt><code>[[rate 1.5]]</code></dt><dd>speaking rate, 0.5 to 2, from the next word on</dd>
+			<dt><code>[[rate 1.5]]</code></dt><dd>speaking rate, 0.5 to 4, from the next word on</dd>
 			<dt><code>[[voice 2]]</code></dt><dd>voice 0 to 7, from the next word on</dd>
 			<dt><code>[[f1 110]]</code> to <code>[[f4 90]]</code></dt>
 			<dd>a formant (f4: F4 and up) at this percent of the male voice's, 50 to 200</dd>
