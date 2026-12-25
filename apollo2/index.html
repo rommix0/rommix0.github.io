@@ -1,12 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dolphin Apollo II Reborn</title>
-<link rel="stylesheet" href="../assets/site.css">
-</head>
-<body>
+---
+layout: default
+title: Dolphin Apollo II Reborn
+description: Hear the Dolphin Apollo II speech synthesizer in your browser, from its recovered firmware.
+demo: true
+---
 <h1>Dolphin Apollo II Reborn</h1>
 <p>The Dolphin Apollo 2 text-to-speech synthesizer, running in your browser as WebAssembly. Its firmware was
 decompiled to C and checked frame for frame against the original ROM, and this page runs that C, with no ROM. The
@@ -177,5 +174,3 @@ $("save").onclick = () => run((pcm) => {
 	setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 </script>
-</body>
-</html>

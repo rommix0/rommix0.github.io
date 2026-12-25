@@ -1,0 +1,132 @@
+---
+layout: default
+title: Reverse engineering, audio DSP and emulation
+---
+	<div class="wrap hero">
+		<div>
+			<h1>I bring lost hardware and software back to life.</h1>
+			<p>I'm a developer working in reverse engineering, audio DSP and emulation. I turn old firmware into C you can build today, recreate vintage synthesizers and drum machines, and make original audio tools.</p>
+			<p class="open">Open to full-time and freelance work.</p>
+			<div class="actions">
+				<a class="btn" href="mailto:abartman20@gmail.com">Email me</a>
+				<a class="btn plain" href="#work">See my work</a>
+			</div>
+		</div>
+		<div class="demos" id="demos">
+			<h2>Try it in your browser</h2>
+			<p>Six speech synthesizers and a talking parrot. Nothing to install.</p>
+			<ul>
+				<li><a href="/glottis/">Glottis TTS</a></li>
+				<li><a href="/dectalk/">DECtalk DTC-01</a></li>
+				<li><a href="/prose2000/">Prose 2000</a></li>
+				<li><a href="/mitalk/">MITalk</a></li>
+				<li><a href="/apollo2/">Dolphin Apollo II</a></li>
+				<li><a href="/openbst/">BeSTspeech</a></li>
+				<li><a href="/parrot/">Talking Parrot</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<section id="work"><div class="wrap">
+		<h2>Featured work</h2>
+		<div class="work">
+			<article class="card lead">
+				<img src="/assets/img/dectalk.webp" width="1200" height="550" alt="The DECtalk DTC-01, a beige desktop unit with a red power switch">
+				<div>
+					<h3>DECtalk DTC-01 Reborn</h3>
+					<p>Synthesizers like this one powered accessibility devices and telephone systems, and much of their source code has been lost. I decompiled the DTC-01's 68000 firmware and its TMS32010 signal processor program into C.</p>
+					<p>The result matches the original ROMs frame for frame and sample for sample. It builds as a library for Windows and Linux, and runs in a browser.</p>
+					<p class="tech">C, 68000, TMS32010, WebAssembly</p>
+					<div class="links"><a href="/dectalk/">Hear it speak</a><a href="https://github.com/rommix0/DECtalk-DTC-01-Reborn">Source</a></div>
+				</div>
+			</article>
+
+			<article class="card">
+				<img src="/assets/img/ts.webp" width="1200" height="450" alt="TS Reborn window showing the Ensoniq TS-10 front panel and keyboard" loading="lazy">
+				<div>
+					<h3>Ensoniq TS Reborn</h3>
+					<p>An emulator of the 1993 TS-10 synthesizer and its TS-12 sibling. It runs Ensoniq's own operating system, unmodified, on emulated CPU, wave and effects chips, so every screen and sound comes from the original firmware.</p>
+					<p class="tech">C++, standalone app and VST3</p>
+					<div class="links"><a href="https://youtu.be/DwLcWf7qbm8">Watch the demo</a><a href="https://github.com/rommix0/ensoniq-ts-reborn">Source</a></div>
+				</div>
+			</article>
+
+			<article class="card">
+				<img src="/assets/img/glottis.webp" width="1200" height="750" alt="Glottis Singer plugin with a piano roll, lyrics and vocal tract controls" loading="lazy">
+				<div>
+					<h3>Glottis</h3>
+					<p>My own speech synthesizer, which reads, sings and raps in English and speaks Spanish. No recordings are used. The same code runs on a desktop, in a DAW, on Android or on a microcontroller.</p>
+					<p class="tech">Rust, VST3 and CLAP, NVDA, Android, WebAssembly</p>
+					<div class="links"><a href="/glottis/">Try it</a><a href="https://github.com/rommix0/glottis-tts">Source</a></div>
+				</div>
+			</article>
+
+			<article class="card">
+				<img src="/assets/img/defbox.webp" width="1140" height="675" alt="Def Box 55 drum machine panel with knobs, mode switches and rhythm selector" loading="lazy">
+				<div>
+					<h3>Def Box 55</h3>
+					<p>A drum machine inspired by the 1979 Boss DR-55. I modelled its four voices from the service manual's circuit diagrams, then tuned them against recordings of a real unit. It syncs to your DAW.</p>
+					<p class="tech">C++, standalone app and VST3</p>
+					<div class="links"><a href="https://github.com/rommix0/def-box-55">Source</a></div>
+				</div>
+			</article>
+
+			<article class="card">
+				<img src="/assets/img/mirage.webp" width="1200" height="428" alt="Ensoniq Mirage Reborn window with the sampler's front panel, LED display and disk drive" loading="lazy">
+				<div>
+					<h3>Ensoniq Mirage Reborn</h3>
+					<p>A cycle-level emulator of the Mirage DSK-8, a sampling keyboard from the 1980s. It boots the original ROM and operating system from real disk images, so you can play, edit, sample and save just as on the hardware.</p>
+					<p class="tech">C++, standalone app and VST3</p>
+					<div class="links"><a href="https://github.com/rommix0/ensoniq-mirage-reborn">Source</a></div>
+				</div>
+			</article>
+		</div>
+	</div></section>
+
+	<section id="services"><div class="wrap">
+		<h2>What I can help with</h2>
+		<div class="services">
+			<div><h3>Recovering legacy code</h3><p>You have a binary or a ROM, but the source is gone. I can turn it into C that your team can build, read and maintain.</p></div>
+			<div><h3>Audio plugins and DSP</h3><p>Synthesizers, drum machines, effects and speech, as VST3 or CLAP plugins or standalone apps for Windows and Linux.</p></div>
+			<div><h3>Moving native code to the web</h3><p>C, C++ or Rust compiled to WebAssembly, so people can try your software from a link.</p></div>
+		</div>
+	</div></section>
+
+	<section id="projects"><div class="wrap">
+		<h2>More projects</h2>
+		<div class="lists">
+			<div>
+				<h3>Speech preservation</h3>
+				<ul>
+					<li><a href="https://github.com/rommix0/prose2000_reborn">Prose 2000</a> by Speech Plus. A variant of it was Stephen Hawking's voice. <a href="/prose2000/">Try it</a></li>
+					<li><a href="https://github.com/rommix0/Dolphin-Apollo-II-Reborn">Dolphin Apollo II</a>, a hardware synthesizer. <a href="/apollo2/">Try it</a></li>
+					<li><a href="https://github.com/rommix0/infovox-230-reborn">Infovox 230</a> by Telia Promotor</li>
+					<li><a href="https://github.com/rommix0/First-Byte-ProVoice-Reborn">First Byte ProVoice</a>, the engine behind Monologue and Smooth Talker</li>
+					<li><a href="https://github.com/rommix0/TruVoice">Centigram TruVoice</a>, the successor to the Prose 2000</li>
+					<li><a href="https://github.com/rommix0/mitalk_reborn">MITalk-79</a>, reconstructed. <a href="/mitalk/">Try it</a></li>
+					<li><a href="https://github.com/rommix0/witten1979_tts">Witten79</a>, reconstructed from a paper</li>
+					<li><a href="https://github.com/rommix0/sb-parrot-win">Talking Parrot</a>, rebuilt in C. <a href="/parrot/">Try it</a></li>
+					<li><a href="https://github.com/rommix0/openbst">BeSTspeech</a>, my fork of <a href="https://github.com/Mudb0y/openbst">Stanislaw Przedzinkowski's work</a>. <a href="/openbst/">Try it</a></li>
+				</ul>
+			</div>
+			<div>
+				<h3>Synths and drum machines</h3>
+				<ul>
+					<li><a href="https://github.com/rommix0/ensoniq-ks32-reborn">Ensoniq KS-32 Reborn</a>, the music keyboard</li>
+					<li><a href="https://github.com/rommix0/def-box-110">Def Box 110</a>, inspired by the Boss DR-110</li>
+					<li><a href="https://github.com/rommix0/deeko">Deeko</a>, the Eko ComputerRhythm from the early 1970s</li>
+					<li><a href="https://github.com/rommix0/glottis-boxer">Glottis Boxer</a>, a beatboxer for your DAW</li>
+					<li><a href="https://github.com/rommix0/drummer">Drummer</a>, a drum pattern player</li>
+				</ul>
+			</div>
+			<div>
+				<h3>Tools</h3>
+				<ul>
+					<li><a href="https://github.com/rommix0/limewave">Limewave</a>, a sample and loop editor that saves SFZ instruments</li>
+					<li><a href="https://github.com/rommix0/spool">Spool</a>, a sound recorder and logger built to reduce dropouts</li>
+					<li><a href="https://github.com/rommix0/klattEDIT">klattEDIT</a>, an editor for Klatt speech parameters</li>
+					<li><a href="https://github.com/rommix0/rasterwarp">Rasterwarp</a>, a video synthesizer inspired by Scanimate</li>
+				</ul>
+			</div>
+		</div>
+	</div></section>

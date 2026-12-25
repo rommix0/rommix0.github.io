@@ -1,15 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MITalk Reborn</title>
-<link rel="stylesheet" href="../assets/site.css">
-<style>
-	pre { white-space: pre-wrap; word-break: break-word; }
-</style>
-</head>
-<body>
+---
+layout: default
+title: MITalk Reborn
+description: Hear MITalk, the MIT text-to-speech system, reconstructed from the 1987 book and running in your browser.
+demo: true
+---
 <h1>MITalk Reborn</h1>
 <p>A reconstruction of the MIT text-to-speech system from Allen, Hunnicutt &amp; Klatt, <i>From Text to Speech: The
 MITalk System</i> (1987), running in your browser as WebAssembly. Text goes through the book's pipeline: text
@@ -174,5 +168,3 @@ $("save").onclick = () => run((pcm) => {
 	setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 </script>
-</body>
-</html>

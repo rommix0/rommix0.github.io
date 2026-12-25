@@ -1,15 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BeSTspeech</title>
-<link rel="stylesheet" href="../assets/site.css">
-<style>
-	output { min-width: 2.5em; }
-</style>
-</head>
-<body>
+---
+layout: default
+title: BeSTspeech
+description: Hear BeSTspeech, the voice of Keynote GOLD, in thirteen languages in your browser.
+demo: true
+---
 <h1>BeSTspeech</h1>
 <p>The Berkeley Speech Technologies LPC (linear predictive) synthesizer and text-to-speech front end, sold as BeSTspeech and
 shipped in HumanWare's Keynote GOLD, running in your browser as WebAssembly. It is a from-scratch reimplementation
@@ -261,5 +255,3 @@ $("save").onclick = () => run((pcm, rate) => {
 	setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 </script>
-</body>
-</html>

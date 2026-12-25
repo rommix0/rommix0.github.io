@@ -1,16 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Glottis TTS demo</title>
-<link rel="stylesheet" href="../assets/site.css">
-<style>
-	output { min-width: 2.5em; }
-	#score { font-family: var(--mono); font-size: 0.9em; }
-</style>
-</head>
-<body>
+---
+layout: default
+title: Glottis TTS
+description: A speech synthesizer written in Rust that speaks, sings and raps in your browser.
+demo: true
+---
 <h1>Glottis TTS</h1>
 <p>A formant speech synthesizer written in Rust, running in your browser as WebAssembly. Nothing is recorded: every
 sound is made from rules and resonators as you press the button.
@@ -203,5 +196,3 @@ $("sing").onclick = () => {
 	play(n, performance.now() - t0);
 };
 </script>
-</body>
-</html>

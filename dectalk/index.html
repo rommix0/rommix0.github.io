@@ -1,17 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DECtalk DTC-01 Reborn</title>
-<link rel="stylesheet" href="../assets/site.css">
-<style>
-	output { min-width: 2.5em; }
-	#phonemes, #console { font-family: var(--mono); font-size: 0.9em; overflow-wrap: anywhere; min-height: 1.4em; }
-	#console { white-space: pre-wrap; }
-</style>
-</head>
-<body>
+---
+layout: default
+title: DECtalk DTC-01 Reborn
+description: Hear the 1984 DECtalk DTC-01 speak and sing in your browser, from firmware decompiled to C.
+demo: true
+---
 <h1>DECtalk DTC-01 Reborn</h1>
 <p>The DECtalk DTC-01 (DECtalk I, 1984) text-to-speech synthesizer, running in your browser as WebAssembly. Its
 68000 firmware and its TMS32010 formant-synthesis DSP program were decompiled to C and checked frame for frame and
@@ -196,5 +188,3 @@ $("save").onclick = () => run((pcm) => {
 	setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 </script>
-</body>
-</html>

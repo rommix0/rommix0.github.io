@@ -1,16 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prose 2000 Reborn</title>
-<link rel="stylesheet" href="../assets/site.css">
-<style>
-	output { min-width: 2.5em; }
-	#phonemes { font-family: var(--mono); font-size: 0.9em; overflow-wrap: anywhere; min-height: 1.4em; }
-</style>
-</head>
-<body>
+---
+layout: default
+title: Prose 2000 Reborn
+description: Hear the 1980s Speech Plus Prose 2000 in your browser, from firmware decompiled to C.
+demo: true
+---
 <h1>Prose 2000 Reborn</h1>
 <p>The Speech Plus Prose 2000 text-to-speech synthesizer (1980s), running in your browser as WebAssembly. Its
 8086 firmware and its µPD7720 formant-synthesis DSP program were decompiled to C, checked sample for sample
@@ -238,5 +231,3 @@ $("save").onclick = () => run((pcm) => {
 	setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 </script>
-</body>
-</html>

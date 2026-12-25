@@ -3,20 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
-<meta name="description" content="{{ page.description | default: site.description }}">
-<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+<title>{{ page.title }} | {{ site.title }}</title>
+<meta name="description" content="{{ page.description | default: site.description | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ page.title | escape }} | {{ site.title }}">
+<meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+<meta property="og:image" content="{{ site.url }}/assets/img/share.png">
+<meta property="og:image:alt" content="Anthony Bartman: reverse engineering, audio and emulation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17233a">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<header class="site-head">
-	<a href="{{ '/' | relative_url }}">{{ site.title }}</a>
-	<p>{{ site.description }}</p>
-</header>
-<main>
+<header class="head"><div class="wrap top">
+	<a class="me" href="/">
+		<img src="/assets/img/anthony.webp" alt="" width="52" height="52">
+		<span><strong>Anthony Bartman</strong><small>Reverse engineering, audio, emulation</small></span>
+	</a>
+	<nav aria-label="Main">
+		<a href="/#work">Work</a>
+		<a href="/#services">Services</a>
+		<a href="/#projects">Projects</a>
+		<a href="https://github.com/rommix0">GitHub</a>
+		<a href="#contact">Contact</a>
+	</nav>
+</div></header>
+
+{% if page.demo %}<main class="wrap demo">
+<p class="back"><a href="/#demos">All browser demos</a></p>
 {{ content }}
-</main>
-<footer class="site-foot">
-	<a href="https://github.com/rommix0">github.com/rommix0</a>
-</footer>
+</main>{% else %}<main>
+{{ content }}
+</main>{% endif %}
+
+<footer class="contact" id="contact"><div class="wrap">
+	<h2>Have a role or a project in mind?</h2>
+	<p>Email me with the company, the role or problem, and why my work fits. I work in C, C++, Rust and Python, and use Claude Code to speed up reverse engineering and tooling.</p>
+	<div class="actions"><a class="btn" href="mailto:abartman20@gmail.com">abartman20@gmail.com</a></div>
+	<p class="small"><a href="https://github.com/rommix0">GitHub</a>. Enjoy the projects? Support them through <a href="https://github.com/sponsors/rommix0">GitHub Sponsors</a> or <a href="https://paypal.me/abartman20">PayPal</a>.</p>
+</div></footer>
+
+<script>
+// Light the menu lamp for the section in view, or for the one just clicked until the reader scrolls.
+{
+	const links = [...document.querySelectorAll('.head nav a')].filter(a => a.hash && document.querySelector(a.hash));
+	let picked;
+	const mark = () => {
+		const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+		const now = picked ?? (atEnd ? links.at(-1) : links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * 0.25).at(-1));
+		links.forEach(a => a.classList.toggle('on', a === now));
+	};
+	links.forEach(a => a.addEventListener('click', () => { picked = a; mark(); }));
+	for (const e of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(e, () => { picked = undefined; }, { passive: true });
+	addEventListener('scroll', mark, { passive: true });
+	mark();
+}
+</script>
 </body>
 </html>

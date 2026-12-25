@@ -1,16 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Talking Parrot</title>
-<link rel="stylesheet" href="../assets/site.css">
-<style>
-	#screen { display: block; width: 100%; max-width: 640px; aspect-ratio: 4 / 3; margin: 0.5rem auto; image-rendering: pixelated; background: #000; cursor: pointer; }
-	#status { white-space: pre-wrap; }
-</style>
-</head>
-<body>
+---
+layout: default
+title: Talking Parrot
+description: The Sound Blaster Talking Parrot in your browser. Talk to it and it talks back.
+demo: true
+---
 <h1>Talking Parrot</h1>
 <p>Creative Labs Talking Parrot, the 1989–91 Sound Blaster demo, running in your browser as WebAssembly: an animated
 parrot that squawks its own phrases and repeats whatever you say into the microphone in a sped-up parrot voice. The
@@ -173,5 +166,3 @@ document.addEventListener("keydown", (e) => {
 	e.preventDefault();
 });
 </script>
-</body>
-</html>
