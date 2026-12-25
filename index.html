@@ -31,11 +31,21 @@ title: Reverse engineering, audio DSP and emulation
 		<h2>Featured work</h2>
 		<div class="work">
 			<article class="card lead">
-				<img src="/assets/img/dectalk.webp" width="1200" height="550" alt="The DECtalk DTC-01, a beige desktop unit with a red power switch">
+				<img src="/assets/img/glottis.webp" width="1200" height="750" alt="Glottis Singer plugin with a piano roll, lyrics and vocal tract controls">
+				<div>
+					<h3>Glottis</h3>
+					<p>My own speech synthesizer, written in Rust. It reads, sings and raps in English, speaks Spanish, and has eight voices. Nothing is recorded: every sound comes from a model of the voice and vocal tract.</p>
+					<p>The same code runs as a singing plugin in a DAW, a voice for the NVDA screen reader, an Android speech engine and a browser demo. It's small enough for a microcontroller.</p>
+					<p class="tech">Rust, VST3 and CLAP, NVDA, Android, WebAssembly</p>
+					<div class="links"><a href="/glottis/">Hear it speak and sing</a><a href="https://github.com/rommix0/glottis-tts">Source</a></div>
+				</div>
+			</article>
+
+			<article class="card">
+				<img class="light" src="/assets/img/dectalk.webp" width="1200" height="550" alt="The DECtalk DTC-01, a beige desktop unit with a red power switch" loading="lazy">
 				<div>
 					<h3>DECtalk DTC-01 Reborn</h3>
-					<p>Synthesizers like this one powered accessibility devices and telephone systems, and much of their source code has been lost. I decompiled the DTC-01's 68000 firmware and its TMS32010 signal processor program into C.</p>
-					<p>The result matches the original ROMs frame for frame and sample for sample. It builds as a library for Windows and Linux, and runs in a browser.</p>
+					<p>The 1984 speech synthesizer, with its 68000 firmware and TMS32010 signal processor program decompiled into C. The result matches the original ROMs frame for frame and sample for sample.</p>
 					<p class="tech">C, 68000, TMS32010, WebAssembly</p>
 					<div class="links"><a href="/dectalk/">Hear it speak</a><a href="https://github.com/rommix0/DECtalk-DTC-01-Reborn">Source</a></div>
 				</div>
@@ -48,16 +58,6 @@ title: Reverse engineering, audio DSP and emulation
 					<p>An emulator of the 1993 TS-10 synthesizer and its TS-12 sibling. It runs Ensoniq's own operating system, unmodified, on emulated CPU, wave and effects chips, so every screen and sound comes from the original firmware.</p>
 					<p class="tech">C++, standalone app and VST3</p>
 					<div class="links"><a href="https://youtu.be/DwLcWf7qbm8">Watch the demo</a><a href="https://github.com/rommix0/ensoniq-ts-reborn">Source</a></div>
-				</div>
-			</article>
-
-			<article class="card">
-				<img src="/assets/img/glottis.webp" width="1200" height="750" alt="Glottis Singer plugin with a piano roll, lyrics and vocal tract controls" loading="lazy">
-				<div>
-					<h3>Glottis</h3>
-					<p>My own speech synthesizer, which reads, sings and raps in English and speaks Spanish. No recordings are used. The same code runs on a desktop, in a DAW, on Android or on a microcontroller.</p>
-					<p class="tech">Rust, VST3 and CLAP, NVDA, Android, WebAssembly</p>
-					<div class="links"><a href="/glottis/">Try it</a><a href="https://github.com/rommix0/glottis-tts">Source</a></div>
 				</div>
 			</article>
 

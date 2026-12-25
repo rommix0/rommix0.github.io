@@ -68,11 +68,12 @@ section > .wrap > h2 + p { margin-top: 0.6rem; }
 .work { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.75rem; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
 .card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #17181c; border-bottom: 1px solid var(--line); }
+.card img.light { background: #e6e6e6; }
 .card > div { padding: 1.3rem 1.4rem 1.4rem; display: flex; flex-direction: column; gap: 0.65rem; flex: 1; }
 .card .tech { font-size: 0.92rem; color: var(--ink); font-weight: 600; }
 .card .links { margin-top: auto; padding-top: 0.4rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-weight: 600; }
 .lead { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; }
-.lead img { height: 100%; aspect-ratio: auto; min-height: 19rem; border-bottom: 0; border-right: 1px solid var(--line); background: #e6e6e6; }
+.lead img { height: 100%; aspect-ratio: auto; min-height: 19rem; border-bottom: 0; border-right: 1px solid var(--line); }
 .lead h3 { font-size: 1.5rem; }
 .lead > div { padding: 2rem; justify-content: center; }
 .lead .links { margin-top: 0; }
