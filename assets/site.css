@@ -98,6 +98,7 @@ section > .wrap > h2 + p { margin-top: 0.6rem; }
 .demo { --field: #fff; --key: #fffdf7; --key-hover: #efe6cc; --edge: #b5a980; --text: var(--ink); --lamp: var(--blue); --lamp-ink: #fff; --error: #8f1208; max-width: 56rem; padding-top: 1.75rem; }
 .demo h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
 .demo > h1 ~ p { margin-top: 0.8rem; max-width: 75ch; }
+.demo .support { margin-top: 1.5rem; }
 .demo .back { font-weight: 600; margin-bottom: 1rem; }
 .demo section { --field: #12305f; --key: #2b5296; --key-hover: #3661ab; --edge: #0e2850; --text: #fff; --body: #dfe7f6; --lamp: var(--yellow); --lamp-ink: var(--ink); background: var(--blue); color: var(--body); border-radius: 10px; padding: 1.25rem 1.5rem 1.5rem; margin-top: 1.5rem; }
 .demo section h2 { color: #fff; font-size: 1.25rem; margin-bottom: 0.8rem; }
